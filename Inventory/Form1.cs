@@ -12,9 +12,10 @@ using System.Windows.Forms;
 
 namespace Inventory
 {
+
     public partial class FormAddProduct : Form
     {
-        
+        BindingSource showProductList;
 
         private string _ProductName;
         private string _Category;
@@ -28,7 +29,7 @@ namespace Inventory
         {
             InitializeComponent();
 
-            
+            showProductList = new BindingSource();
         }
         
 
@@ -69,6 +70,7 @@ namespace Inventory
                 MessageBox.Show("Should be a valid decimal number", "CurrencyFormatException", MessageBoxButtons.OK, MessageBoxIcon.Error);
             return Convert.ToDouble(price);
         }
+
 
 
 
