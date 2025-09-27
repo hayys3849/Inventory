@@ -5,6 +5,7 @@ using System.Data;
 using System.Drawing;
 using System.Drawing.Text;
 using System.Linq;
+using System.Runtime.Serialization;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
@@ -108,6 +109,66 @@ namespace Inventory
                 MessageBox.Show(ex.Message, "Currency Format Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 
+        }
+    }
+
+    [Serializable]
+    internal class CurrencyFormatException : Exception
+    {
+        public CurrencyFormatException()
+        {
+        }
+
+        public CurrencyFormatException(string message) : base(message)
+        {
+        }
+
+        public CurrencyFormatException(string message, Exception innerException) : base(message, innerException)
+        {
+        }
+
+        protected CurrencyFormatException(SerializationInfo info, StreamingContext context) : base(info, context)
+        {
+        }
+    }
+
+    [Serializable]
+    internal class NumberFormatException : Exception
+    {
+        public NumberFormatException()
+        {
+        }
+
+        public NumberFormatException(string message) : base(message)
+        {
+        }
+
+        public NumberFormatException(string message, Exception innerException) : base(message, innerException)
+        {
+        }
+
+        protected NumberFormatException(SerializationInfo info, StreamingContext context) : base(info, context)
+        {
+        }
+    }
+
+    [Serializable]
+    internal class StringFormatException : Exception
+    {
+        public StringFormatException()
+        {
+        }
+
+        public StringFormatException(string message) : base(message)
+        {
+        }
+
+        public StringFormatException(string message, Exception innerException) : base(message, innerException)
+        {
+        }
+
+        protected StringFormatException(SerializationInfo info, StreamingContext context) : base(info, context)
+        {
         }
     }
 }
