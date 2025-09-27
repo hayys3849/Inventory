@@ -31,46 +31,56 @@ namespace Inventory
             InitializeComponent();
 
             showProductList = new BindingSource();
+
+             
         }
-        
+
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            string[] listOfProductCategory = new string[] 
+            string[] listOfProductCategory = new string[]
             {
-                "Beverages" , 
-                "Bread/Bakery" , 
-                "Canned/Jarred Goods" , 
-                "Diary" , 
-                "Frozen Goods" , 
-                "Meat" , 
-                "Personal Care" , 
+                "Beverages" ,
+                "Bread/Bakery" ,
+                "Canned/Jarred Goods" ,
+                "Diary" ,
+                "Frozen Goods" ,
+                "Meat" ,
+                "Personal Care" ,
                 "Others"
             };
             foreach (string category in listOfProductCategory)
-            { 
+            {
                 cbCategory.Items.Add(category);
             }
         }
+        /* public string Product_Name(string name)
+         {
+             if (!Regex.IsMatch(name, @"^[a-zA-Z]+$"))
+                 MessageBox.Show("Product name should only contain letters", "StringFormatException", MessageBoxButtons.OK, MessageBoxIcon.Error);
+             return name;
+         }
+         public int Quantity(string qty)
+         {
+             if (!Regex.IsMatch(qty, @"^[0-9]"))
+             {
+                 MessageBox.Show("Letters are not accepted for quantity", "NumberFormatException", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                 return 0; // or throw an exception
+             }
+             return Convert.ToInt32(qty);
+         }
+         public double SellingPrice(string price)
+         {
+             if (!Regex.IsMatch(price.ToString(), @"^(\d*\.)?\d+$"))
 
-        public string Product_Name(string name)
-        {
-            if (!Regex.IsMatch(name, @"^[a-zA-Z]+$"))
-                MessageBox.Show("Product name should only contain letters", "StringFormatException", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            return name;
-        }
-        public int Quantity(string qty)
-        {
-            if (!Regex.IsMatch(qty, @"^[0-9]"))
-                MessageBox.Show("Letters are not accepted for quantity", "NumberFormatException", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            return Convert.ToInt32(qty);
-        }
-        public double SellingPrice(string price)
-        {
-            if (!Regex.IsMatch(price.ToString(), @"^(\d*\.)?\d+$"))
-                MessageBox.Show("Should be a valid decimal number", "CurrencyFormatException", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            return Convert.ToDouble(price);
-        }
+                 MessageBox.Show("Should be a valid decimal number", "CurrencyFormatException", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+
+             return Convert.ToDouble(price);
+         }
+ */
+
+       
 
 
 
@@ -111,64 +121,61 @@ namespace Inventory
 
         }
     }
-
-    [Serializable]
-    internal class CurrencyFormatException : Exception
-    {
-        public CurrencyFormatException()
-        {
-        }
-
-        public CurrencyFormatException(string message) : base(message)
-        {
-        }
-
-        public CurrencyFormatException(string message, Exception innerException) : base(message, innerException)
-        {
-        }
-
-        protected CurrencyFormatException(SerializationInfo info, StreamingContext context) : base(info, context)
-        {
-        }
-    }
-
-    [Serializable]
-    internal class NumberFormatException : Exception
-    {
-        public NumberFormatException()
-        {
-        }
-
-        public NumberFormatException(string message) : base(message)
-        {
-        }
-
-        public NumberFormatException(string message, Exception innerException) : base(message, innerException)
-        {
-        }
-
-        protected NumberFormatException(SerializationInfo info, StreamingContext context) : base(info, context)
-        {
-        }
-    }
-
-    [Serializable]
-    internal class StringFormatException : Exception
+    // String Format Exception
+    public class StringFormatException : ApplicationException
     {
         public StringFormatException()
+            : base("Invalid string format.")
         {
         }
 
-        public StringFormatException(string message) : base(message)
+        public StringFormatException(string message)
+            : base(message)
         {
         }
 
-        public StringFormatException(string message, Exception innerException) : base(message, innerException)
-        {
-        }
-
-        protected StringFormatException(SerializationInfo info, StreamingContext context) : base(info, context)
+        public StringFormatException(string message, Exception innerException)
+            : base(message, innerException)
         {
         }
     }
+
+    // Number Format Exception
+    public class NumberFormatException : ApplicationException
+    {
+        public NumberFormatException()
+            : base("Invalid number format.")
+        {
+        }
+
+        public NumberFormatException(string message)
+            : base(message)
+        {
+        }
+
+        public NumberFormatException(string message, Exception innerException)
+            : base(message, innerException)
+        {
+        }
+    }
+
+    // Currency Format Exception
+    public class CurrencyFormatException : ApplicationException
+    {
+        public CurrencyFormatException()
+            : base("Invalid currency format.")
+        {
+        }
+
+        public CurrencyFormatException(string message)
+            : base(message)
+        {
+        }
+
+        public CurrencyFormatException(string message, Exception innerException)
+            : base(message, innerException)
+        {
+        }
+    }
+
 }
