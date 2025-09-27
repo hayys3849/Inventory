@@ -80,7 +80,28 @@ namespace Inventory
          }
  */
 
-       
+        public string Product_Name(string name)
+        {
+            if (!Regex.IsMatch(name, @"^[a-zA-Z\s]+$"))
+                throw new StringFormatException("Product name should only contain letters and spaces");
+            return name;
+        }
+
+        public int Quantity(string qty)
+        {
+            if (!Regex.IsMatch(qty, @"^\d+$"))
+                throw new NumberFormatException("Quantity should only contain numbers");
+
+            return Convert.ToInt32(qty);
+        }
+
+        public double SellingPrice(string price)
+        {
+            if (!Regex.IsMatch(price, @"^\d+(\.\d{1,2})?$"))
+                throw new CurrencyFormatException("Price should be a valid decimal number (e.g., 10.99)");
+
+            return Convert.ToDouble(price);
+        }
 
 
 
