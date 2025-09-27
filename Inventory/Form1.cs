@@ -76,8 +76,38 @@ namespace Inventory
 
         private void btnAddProduct_Click(object sender, EventArgs e)
         {
+            try
+            {
+                _ProductName = Product_Name(textProductName.Text);
+                _Category = cbCategory.Text;
+                _MfgDate = dtPickerMfgDate.Value.ToString("yyyy-MM-dd");
+                _ExpDate = dtPickerExpDate.Value.ToString("yyyy-MM-dd");
+                _Description = richTextDescription.Text;
+                _Quantity = Quantity(textQuantity.Text);
+                _SellPrice = SellingPrice(textSellPrice.Text);
 
-         
+
+                showProductList.Add(new ProductClass1(_ProductName, _Category, _MfgDate,
+                _ExpDate, _SellPrice, _Quantity, _Description
+
+                ));
+
+                gridViewProductList.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+                gridViewProductList.DataSource = showProductList;
+            }
+            catch (StringFormatException ex)
+            {
+                MessageBox.Show(ex.Message, "String Format Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            catch (NumberFormatException ex)
+            {
+                MessageBox.Show(ex.Message, "Number Format Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            catch (CurrencyFormatException ex)
+            {
+                MessageBox.Show(ex.Message, "Currency Format Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
         }
     }
 }
